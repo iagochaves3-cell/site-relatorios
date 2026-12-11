@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Relatórios Médicos — Acervo Pediátrico</title>
-<meta name="description" content="Monta evolução, admissão, alta, transferência, relatório e descrição de procedimento com prévia ao vivo, impressão em PDF e cópia em texto.">
+<title>Relatórios Médicos — do prontuário ao documento</title>
+<meta name="description" content="94 modelos de relatório médico: escolha o tipo, cole o caso e revise a minuta antes de emitir. Processamento no seu navegador.">
 <meta name="color-scheme" content="dark">
 <style>
-:root{--bg:#0a0a0a;--bg2:#111;--bg3:#161616;--fg:#f5f4f1;--mut:#8d8b85;--dim:#5a5852;
---line:#232323;--line2:#333;--ac:#e8e4d9;--ok:#3ddc97;--al:#ff8a4d;
---pad:clamp(14px,3vw,30px);--mono:ui-monospace,Menlo,Consolas,monospace;
+:root{--bg:#08090b;--bg2:#0d0f12;--bg3:#12151a;--fg:#eef1f5;--mut:#8b95a3;--dim:#5a6472;
+--line:#1c2129;--line2:#2a313c;--ac:#d8d2c4;--ok:#3ddc97;--al:#ff8a4d;
+--pad:clamp(12px,2.6vw,26px);--mono:ui-monospace,Menlo,Consolas,monospace;
 --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
@@ -17,98 +17,87 @@ font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select,textarea{font-family:inherit}
 
-/* topo */
-.topo{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.95);backdrop-filter:blur(10px);
-border-bottom:1px solid var(--line);padding:10px var(--pad);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
-.marca i{width:26px;height:26px;border-radius:6px;background:var(--ac);color:#0a0a0a;
-display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
-.marca span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;
-color:var(--mut);text-transform:uppercase}
-.acoes{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
-.bt{border:1px solid var(--line2);padding:8px 13px;font-size:11.5px;font-weight:700;
-letter-spacing:.06em;text-transform:uppercase;min-height:38px;transition:.15s;white-space:nowrap}
-.bt:hover{border-color:var(--ac);color:var(--ac)}
-.bt.prim{background:var(--ac);border-color:var(--ac);color:#0a0a0a}
-.bt.prim:hover{background:#fff;border-color:#fff;color:#0a0a0a}
+.topo{position:sticky;top:0;z-index:30;background:rgba(8,9,11,.96);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);padding:9px var(--pad);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px}
+.marca i{width:26px;height:26px;border-radius:5px;background:var(--ac);color:#08090b;
+display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.marca span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--mut);
+text-transform:uppercase}
+.selo{margin-left:auto;display:flex;align-items:center;gap:6px;font-family:var(--mono);
+font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);
+border:1px solid var(--line2);padding:5px 9px}
 
-/* layout */
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;
-min-height:calc(100vh - 58px)}
-.lado{padding:var(--pad);border-right:1px solid var(--line);overflow:auto}
-.lado:last-child{border-right:0;background:var(--bg2)}
+.hero{padding:clamp(16px,2.6vw,30px) var(--pad) clamp(12px,1.8vw,18px);
+border-bottom:1px solid var(--line);
+background:radial-gradient(80% 120% at 14% 0%,#14161c 0%,transparent 60%),linear-gradient(170deg,#0a0c0f,#08090b)}
+.eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;
+color:var(--mut);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(21px,3.8vw,38px);letter-spacing:-.035em;line-height:1.02;
+font-weight:800;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--ac)}
+.hero p{margin:0;color:var(--mut);font-size:12.5px;max-width:70ch}
 
-/* tipo */
-h1{margin:0 0 4px;font-size:clamp(19px,2.4vw,26px);letter-spacing:-.03em;font-weight:800}
-.sub{margin:0 0 18px;color:var(--mut);font-size:12.5px}
-.grade-tipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin-bottom:20px}
-.tipo{border:1px solid var(--line2);background:var(--bg3);padding:10px 11px;text-align:left;
-transition:.15s;min-height:60px}
-.tipo b{display:block;font-size:12.5px;line-height:1.25;margin-bottom:3px}
-.tipo small{display:block;font-size:10.5px;color:var(--dim);line-height:1.3}
-.tipo:hover{border-color:var(--ac)}
-.tipo.on{background:var(--ac);border-color:var(--ac);color:#0a0a0a}
-.tipo.on small{color:#3a3a34}
+.wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);min-height:calc(100vh - 210px)}
+.lado{padding:var(--pad);border-right:1px solid var(--line)}
+.lado:last-child{border-right:0;background:var(--bg2);display:flex;flex-direction:column}
+.rot{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+color:var(--mut);margin:0 0 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rot b{color:var(--ac);font-weight:700}
 
-/* campos */
-.grupo{margin-bottom:16px;border-top:1px solid var(--line);padding-top:14px}
-.grupo h2{margin:0 0 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
-text-transform:uppercase;color:var(--mut);font-weight:700}
-.dupla{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.campo{display:grid;gap:4px;margin-bottom:9px}
-.campo label{font-size:11px;font-weight:700;color:var(--mut);display:flex;gap:5px;align-items:baseline}
-.campo label em{font-style:normal;color:var(--al);font-size:13px;line-height:1}
-.campo input,.campo textarea,.campo select{
- background:var(--bg3);border:1px solid var(--line2);color:var(--fg);
- font-size:13.5px;padding:9px 10px;border-radius:0;outline:none;width:100%;min-height:40px}
-.campo textarea{resize:vertical;min-height:74px;line-height:1.5;font-family:var(--sans)}
-.campo input::placeholder,.campo textarea::placeholder{color:#4a4844;font-size:12.5px}
-.campo input:focus,.campo textarea:focus,.campo select:focus{border-color:var(--ac)}
-.campo input[aria-invalid=true],.campo textarea[aria-invalid=true]{border-color:#8d3b3b}
-.dica{font-size:10px;color:var(--dim);font-family:var(--mono);letter-spacing:.04em}
+#busca{width:100%;background:var(--bg3);border:1px solid var(--line2);color:var(--fg);
+font-size:13px;padding:9px 11px;outline:none;min-height:40px;margin-bottom:6px}
+#busca:focus{border-color:var(--ac)}
+#busca::placeholder{color:var(--dim)}
+#conta{font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-bottom:10px;display:block}
+select{width:100%;background:var(--bg3);border:1px solid var(--line2);color:var(--fg);
+font-size:13.5px;padding:9px 10px;outline:none;min-height:42px}
+select:focus{border-color:var(--ac)}
+#dica{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.45;font-style:italic}
 
-/* prévia */
-.prev-top{display:flex;align-items:center;justify-content:space-between;gap:12px;
-margin-bottom:12px;flex-wrap:wrap}
-.prev-top h2{margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
-text-transform:uppercase;color:var(--mut)}
-.cont{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
-.papel{background:#fff;color:#111;padding:clamp(16px,2.6vw,30px);
-min-height:420px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-family:Georgia,"Times New Roman",serif;
-font-size:12.5px;line-height:1.62}
-.papel header{border-bottom:1.5px solid #111;padding-bottom:9px;margin-bottom:14px}
-.papel .tit{font-family:var(--sans);font-size:15px;font-weight:800;letter-spacing:.06em;
-text-transform:uppercase;margin:0 0 3px}
-.papel .sub2{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#555;
-text-transform:uppercase;margin:0}
-.papel .id{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-bottom:12px;
-font-size:11.5px;border-bottom:1px dotted #bbb;padding-bottom:9px}
-.papel .id div{display:flex;gap:6px}
-.papel .id b{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;
-color:#666;min-width:62px;padding-top:1px}
-.papel section{margin-bottom:11px}
-.papel section h3{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;
-text-transform:uppercase;color:#000;margin:0 0 3px;border-bottom:1px solid #ddd;padding-bottom:2px}
-.papel section p{margin:0;white-space:pre-wrap;word-wrap:break-word}
-.papel .assin{margin-top:22px;border-top:1px solid #111;padding-top:7px;text-align:center;
-font-size:11px}
-.papel .vazio{color:#999;font-style:italic}
+#caso{width:100%;background:var(--bg3);border:1px solid var(--line2);color:var(--fg);
+font-family:var(--mono);font-size:12.5px;line-height:1.55;padding:10px 11px;
+min-height:210px;resize:vertical;outline:none;margin-top:4px}
+#caso:focus{border-color:var(--ac)}
+#caso::placeholder{color:#454d59}
 
-/* rodapé de ações */
-.rodape{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.msg{font-family:var(--mono);font-size:10px;color:var(--ok);min-height:14px}
+.opcoes{display:flex;flex-wrap:wrap;gap:9px 16px;margin:11px 0}
+.opc{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)}
+.opc input{accent-color:var(--ac);width:15px;height:15px}
+.opc input:disabled+span{opacity:.35}
 
-@media(max-width:980px){
+.bt{border:1px solid var(--line2);padding:9px 14px;font-size:11.5px;font-weight:700;
+letter-spacing:.05em;text-transform:uppercase;min-height:40px;transition:.15s;white-space:nowrap}
+.bt:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}
+.bt:disabled{opacity:.35;cursor:not-allowed}
+.bt.prim{background:var(--ac);border-color:var(--ac);color:#08090b;width:100%;margin-top:10px}
+.bt.prim:hover:not(:disabled){background:#fff;border-color:#fff;color:#08090b}
+.linha-bt{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+
+#status{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+color:var(--mut);border:1px solid var(--line2);padding:4px 8px;white-space:nowrap}
+#nota{font-size:11.5px;color:var(--mut);min-height:16px;margin-top:8px}
+#nota.problema{color:#ff9a7a}
+
+.rodape-doc{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}
+#saida{width:100%;flex:1;background:#fff;color:#111;border:1px solid #333;
+font-family:Georgia,"Times New Roman",serif;font-size:12.5px;line-height:1.62;
+padding:clamp(14px,2.2vw,26px);resize:vertical;min-height:420px;outline:none;
+white-space:pre-wrap;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+#saida:disabled{background:#f3f1ec;color:#333}
+.aviso{margin-top:9px;border-left:2px solid var(--al);padding:6px 10px;background:#191207;
+font-size:11px;color:#ffc9a3;line-height:1.45}
+
+@media(max-width:1000px){
  .wrap{grid-template-columns:1fr}
  .lado{border-right:0;border-bottom:1px solid var(--line)}
- .dupla{grid-template-columns:1fr}
 }
 @media print{
- body{background:#fff}
- .topo,.lado:first-child,.prev-top,.rodape,.msg{display:none!important}
+ body{background:#fff;color:#000}
+ .topo,.hero,.lado:first-child,.rodape-doc,#nota,.aviso{display:none!important}
  .wrap{grid-template-columns:1fr;min-height:auto}
- .lado:last-child{padding:0;background:#fff}
- .papel{box-shadow:none;padding:0;min-height:0}
+ .lado:last-child{padding:0;background:#fff;border:0}
+ #saida{border:0;box-shadow:none;padding:0;min-height:0;font-size:11pt;background:#fff}
 }
 </style>
 <style id="pp-escuro">
@@ -212,169 +201,281 @@ document.addEventListener("keydown",function(e){{
 
 
 <header class="topo">
-  <a class="marca" href="#"><i>▶</i><div>Relatórios Médicos<span>documento clínico</span></div></a>
-  <div class="acoes">
-    <button class="bt" id="limpar" type="button">Limpar</button>
-    <button class="bt" id="copiar" type="button">Copiar texto</button>
-    <button class="bt prim" id="imprimir" type="button">Imprimir / PDF</button>
-  </div>
+  <a class="marca" href="#"><i>▶</i><div>Relatórios Médicos<span>do prontuário ao relatório</span></div></a>
+  <span class="selo">🔒 processado no navegador</span>
 </header>
+
+<section class="hero">
+  <div class="eyebrow"><span>ACERVO CLÍNICO PEDIÁTRICO</span><span>CRM-MG 87901</span><span>USO MÉDICO</span></div>
+  <h1>Gere seu <em>relatório médico</em></h1>
+  <p>Escolha o tipo de documento, cole o caso e revise a minuta antes de emitir. Nada é enviado nem armazenado — cópias e PDFs são responsabilidade do médico.</p>
+</section>
 
 <div class="wrap">
   <section class="lado">
-    <h1>Escolha o documento</h1>
-    <p class="sub">Preencha os campos e a prévia se monta à direita. Nada é enviado para fora do navegador.</p>
-    <div class="grade-tipos" id="tipos"></div>
-    <div id="campos"></div>
-    <div class="rodape"><span class="msg" id="msg" role="status" aria-live="polite"></span></div>
+    <p class="rot">Entrada <b>prontuário e modelo</b></p>
+
+    <label for="model-search" style="font-size:11px;font-weight:700;color:var(--mut);display:block;margin-bottom:4px">Pesquisar relatório</label>
+    <input id="model-search" type="search" placeholder="Ex.: prontuário, transferência, acompanhante" autocomplete="off">
+    <span id="model-count" aria-live="polite"></span>
+
+    <label for="model" style="font-size:11px;font-weight:700;color:var(--mut);display:block;margin-bottom:4px">Tipo de relatório</label>
+    <select id="model" size="1"></select>
+    <p id="model-hint"></p>
+
+    <label for="caso" style="font-size:11px;font-weight:700;color:var(--mut);display:block;margin-top:14px">Caso / prontuário</label>
+    <textarea id="caso" spellcheck="false"></textarea>
+
+    <div class="opcoes">
+      <label class="opc"><input type="checkbox" id="opt-cpf"><span>Omitir identificação</span></label>
+      <label class="opc"><input type="checkbox" id="opt-cid"><span>Incluir CID</span></label>
+      <label class="opc"><input type="checkbox" id="opt-raw"><span>Usar relato livre</span></label>
+    </div>
+
+    <button class="bt prim" id="gerar" type="button">Gerar minuta</button>
+    <p id="note" role="status" aria-live="polite"></p>
   </section>
 
   <section class="lado">
-    <div class="prev-top">
-      <h2>Prévia do documento</h2>
-      <span class="cont" id="cont"></span>
+    <p class="rot">Saída <b>relatório para revisão</b> <span id="status">Sem minuta</span></p>
+    <textarea id="saida" disabled spellcheck="false"
+      placeholder="O documento aparecerá aqui. Você poderá editar, copiar ou imprimir."></textarea>
+    <div class="rodape-doc">
+      <label class="opc" style="margin-right:auto"><input type="checkbox" id="review" disabled><span>Revisei o texto e assumo a emissão</span></label>
+      <button class="bt" id="copy" type="button" disabled>Copiar</button>
+      <button class="bt" id="print" type="button" disabled>Imprimir / PDF</button>
     </div>
-    <article class="papel" id="papel"></article>
+    <p class="aviso">Minuta automática, organizada a partir do que foi colado. Não infere diagnóstico nem conduta — confira antes de emitir.</p>
   </section>
 </div>
 
 <script>
 (function(){
 "use strict";
-var TIPOS=[["evolucao", "Evolução médica", "Registro diário do paciente internado", [["subjetivo", "Subjetivo / queixa", "Refere melhora da dor…", true], ["objetivo", "Exame físico", "REG, afebril, PA 100/60, FC 98, SatO2 97% em AA…", true], ["exames", "Exames complementares", "Hb 11,2 · Leucócitos 9.800 (bastões 2%) · PCR 3,1", false], ["conduta", "Conduta", "Mantido esquema antibiótico. Programada reavaliação laboratorial em 48 h.", true]]], ["admissao", "Admissão / anamnese", "História, exame e impressão inicial", [["queixa", "Queixa principal e duração", "Febre há 3 dias e tosse", true], ["hda", "História da doença atual", "Início, evolução, fatores de melhora/piora, tratamentos prévios…", true], ["antec", "Antecedentes", "Patologias, internações, alergias, medicações em uso, vacinas", false], ["exame", "Exame físico", "Geral e por aparelhos", true], ["impressao", "Impressão diagnóstica", "Hipóteses em ordem de probabilidade", true]]], ["alta", "Sumário de alta", "O que aconteceu e o que seguir", [["motivo", "Motivo da internação", "", true], ["evolucao", "Evolução durante a internação", "Procedimentos, intercorrências, resposta ao tratamento", true], ["diagnosticos", "Diagnósticos de alta", "CIDs principais e secundários", true], ["medicacao", "Medicações na alta", "Nome, dose, via, intervalo e duração", true], ["orientacoes", "Orientações e retorno", "Cuidados, sinais de alarme e data de retorno", true]]], ["transferencia", "Transferência", "Para outra unidade ou serviço", [["motivo", "Motivo da transferência", "Necessidade de UTI, vaga, complexidade", true], ["resumo", "Resumo clínico", "Quadro, exames relevantes e tratamentos instituídos", true], ["estado", "Estado atual", "Sinais vitais, suporte, drogas em uso", true], ["pendencias", "Pendências e exames aguardando", "", false]]], ["relatorio", "Relatório médico", "Documento para fins administrativos ou perícia", [["finalidade", "Finalidade", "Acompanhamento, afastamento, perícia, encaminhamento", true], ["diagnostico", "Diagnóstico", "Descrição e CID", true], ["historico", "Histórico e tratamento", "Desde o início, com datas", true], ["conclusao", "Conclusão e recomendação", "", true]]], ["procedimento", "Descrição de procedimento", "Registro técnico do ato", [["indicacao", "Indicação", "", true], ["tecnica", "Técnica", "Material, acesso, etapas, intercorrências", true], ["achados", "Achados", "", false], ["conclusao", "Conclusão", "", true]]]];
-var FIXOS=[["nome", "Paciente", "Nome completo", "text"], ["prontuario", "Prontuário", "Nº", "text"], ["idade", "Idade", "2a 5m 12d", "text"], ["peso", "Peso", "12,5", "text"], ["leito", "Leito / unidade", "Enf. 302 · UPA Norte", "text"], ["data", "Data e hora", "", "datetime-local"], ["medico", "Médico responsável", "Dr. Iago Vildete Almeida Chaves · CRM-MG 87901", "text"]];
-var tipoAtual='evolucao';
+var TPL=[{"id": "atencao-primaria", "label": "Acompanhamento em atenção primária", "grupo": "Ambulatório e atenção primária", "secs": ["encounter", "reason", "history", "background", "exam", "labs", "dx", "treatment", "meds", "course", "plan", "follow", "alarms"], "req": ["reason", "course", "follow"], "kind": "assistencial", "limit": ""}, {"id": "pediatria", "label": "Acompanhamento pediátrico", "grupo": "Pediatria e neonatologia", "secs": ["encounter", "reason", "growth", "vaccines", "history", "background", "allergies", "exam", "vitals", "labs", "dx", "course", "treatment", "plan", "instructions", "follow", "alarms"], "req": ["encounter", "growth", "plan"], "kind": "assistencial", "limit": ""}, {"id": "admissao", "label": "Admissão hospitalar / internação", "grupo": "Internação hospitalar", "secs": ["admission", "reason", "clinical"], "req": ["admission", "reason", "exam", "plan"], "kind": "assistencial", "limit": ""}, {"id": "anamnese-exame-ped", "label": "Anamnese e exame físico pediátrico", "grupo": "Registros internos do prontuário", "secs": ["admission", "growth", "weight", "vaccines", "neuro"], "req": ["encounter", "history", "exam"], "kind": "assistencial", "limit": "internal"}, {"id": "urgencia", "label": "Atendimento de urgência ou emergência", "grupo": "Urgência e emergência", "secs": ["encounter", "clinical"], "req": ["encounter", "complaint", "treatment"], "kind": "assistencial", "limit": ""}, {"id": "acompanhante", "label": "Atestado de acompanhamento (minuta)", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "time", "period", "authorized", "manual"], "req": ["encounter", "time", "period", "authorized"], "kind": "restrito", "limit": "formal+' Confirme a identidade do acompanhante e o período antes de emitir."}, {"id": "acompanhante-gestante", "label": "Atestado de acompanhamento em consulta ou exame da gestante (minuta)", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "companion", "time", "period"], "req": ["encounter", "companion", "period"], "kind": "restrito", "limit": "Use apenas para acompanhamento comprovado. Não divulga condição clínica nem declara direito trabalhista ou abono."}, {"id": "acompanhante-pediatrico", "label": "Atestado de acompanhamento pediátrico (minuta)", "grupo": "Pediatria e neonatologia", "secs": ["encounter", "companion", "time", "period"], "req": ["encounter", "companion", "period"], "kind": "restrito", "limit": "Confirma acompanhamento documentado; informe a data e a quantidade de dias. Não atesta doença do acompanhante, afastamento da criança ou abono automático. Referência: CFM 2.381/2024, art. 4º, II; Parecer CRM-MG 195/2019."}, {"id": "afastamento", "label": "Atestado de afastamento (minuta)", "grupo": "Previdenciário e judicial", "secs": ["short", "cid"], "req": ["encounter", "period", "authorized"], "kind": "restrito", "limit": "formal+' Data e número de dias precisam constar do registro ou ser preenchidos pelo médico."}, {"id": "afastamento-escolar", "label": "Atestado de afastamento escolar (minuta)", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "period", "authorized"], "req": ["encounter", "period", "authorized"], "kind": "restrito", "limit": "Não adiciona diagnóstico, CID, incapacidade ou período por inferência. Use só quando houver avaliação profissional."}, {"id": "esporte", "label": "Atestado de aptidão esportiva (minuta)", "grupo": "Saúde ocupacional e esportiva", "secs": ["encounter", "activity", "function", "authorized", "manual"], "req": ["encounter", "activity", "authorized"], "kind": "restrito", "limit": "formal+' Sem inferência de aptidão ou de liberação."}, {"id": "atestado-saude", "label": "Atestado de saúde para finalidade específica (minuta)", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "reason", "activity", "function", "authorized"], "req": ["encounter", "reason", "authorized"], "kind": "restrito", "limit": "Registra apenas conclusão profissional documentada e a finalidade declarada. Não presume aptidão, liberação ou restrições."}, {"id": "gerontologico", "label": "Avaliação gerontológica / geriátrica", "grupo": "Especialidades e pareceres", "secs": ["encounter", "reason", "history", "background", "function", "exam", "meds", "labs", "course", "goals", "plan", "follow"], "req": ["encounter", "history", "function"], "kind": "externo", "limit": "Atribua os achados aos profissionais responsáveis. Não infere incapacidade ou perda de autonomia."}, {"id": "aptidao-escolar", "label": "Avaliação para aptidão escolar (minuta)", "grupo": "Pediatria e neonatologia", "secs": ["encounter", "activity", "function", "authorized", "manual"], "req": ["encounter", "activity", "authorized"], "kind": "restrito", "limit": "formal+' O site não conclui aptidão."}, {"id": "pre-esporte", "label": "Avaliação pré-participação esportiva", "grupo": "Saúde ocupacional e esportiva", "secs": ["encounter", "activity", "history", "background", "exam", "vitals", "labs", "function", "authorized", "plan"], "req": ["encounter", "activity", "exam"], "kind": "externo", "limit": ""}, {"id": "boletim-uti", "label": "Boletim clínico de UTI", "grupo": "Terapia intensiva", "secs": ["encounter", "reason", "vitals", "exam", "labs", "dx", "course", "support", "treatment", "meds", "plan", "pending"], "req": ["encounter", "course", "support"], "kind": "assistencial", "limit": ""}, {"id": "oncologia-prescricao", "label": "Conferência de esquema oncológico previamente prescrito", "grupo": "Registros internos do prontuário", "secs": ["encounter", "history", "labs", "treatment", "meds", "oncology", "pending", "manual"], "req": ["encounter", "oncology"], "kind": "assistencial", "limit": "Apenas organiza prescrição já registrada. Não gera cálculo, protocolo, via ou programação nem substitui a validação farmacêutica."}, {"id": "ambulatorio", "label": "Consulta ambulatorial ou de especialidade", "grupo": "Ambulatório e atenção primária", "secs": ["encounter", "reason", "clinical"], "req": ["encounter", "reason", "plan"], "kind": "assistencial", "limit": ""}, {"id": "contrarreferencia", "label": "Contrarreferência à atenção primária", "grupo": "Ambulatório e atenção primária", "secs": ["encounter", "destination", "reason", "dx", "course", "treatment", "meds", "instructions", "follow", "alarms", "pending"], "req": ["destination", "course", "follow"], "kind": "assistencial", "limit": ""}, {"id": "coletivo", "label": "Cuidados coletivos (modelo sem identificação)", "grupo": "Ambulatório e atenção primária", "secs": ["manual"], "req": ["manual"], "kind": "coletivo", "limit": "Use apenas dados agregados e anônimos. Este modelo não importa dados individuais."}, {"id": "comparecimento", "label": "Declaração de comparecimento (minuta)", "grupo": "Ambulatório e atenção primária", "secs": ["encounter", "time"], "req": ["encounter", "time"], "kind": "restrito", "limit": "formal+' Não recomenda afastamento nem inclui dados clínicos."}, {"id": "certidao-internacao", "label": "Declaração do período de internação (minuta)", "grupo": "Internação hospitalar", "secs": ["origin", "admission", "discharge", "time"], "req": ["admission", "origin"], "kind": "restrito", "limit": "Sem história clínica nem diagnóstico. Conferir a data final ou indicar internação em curso somente se registrado."}, {"id": "operatorio", "label": "Descrição operatória / prontuário cirúrgico", "grupo": "Registros internos do prontuário", "secs": ["encounter", "reason", "procedure", "findings", "equipment", "support", "meds", "course", "plan", "instructions", "pending"], "req": ["encounter", "procedure", "findings"], "kind": "assistencial", "limit": "Não presume técnica, lateralidade, consentimento, intercorrências ou materiais."}, {"id": "escolar", "label": "Documento de saúde escolar (minuta)", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "reason", "function", "instructions", "authorized", "period", "manual"], "req": ["encounter", "reason"], "kind": "restrito", "limit": "formal+' Não inclua o prontuário integral."}, {"id": "referencia-hospital", "label": "Encaminhamento ao hospital de referência", "grupo": "Urgência e emergência", "secs": ["clinicalRef", "destination", "support", "resource", "regulation", "transport"], "req": ["origin", "destination", "reason", "course"], "kind": "assistencial", "limit": "Encaminhamento assistencial. Não equivale a aceite de vaga ou transferência já realizada."}, {"id": "evolucao", "label": "Evolução clínica diária", "grupo": "Internação hospitalar", "secs": ["encounter", "clinical"], "req": ["encounter", "course", "plan"], "kind": "assistencial", "limit": ""}, {"id": "enfermaria-ped", "label": "Evolução diária em enfermaria pediátrica", "grupo": "Registros internos do prontuário", "secs": ["admission", "growth", "weight", "vaccines", "neuro"], "req": ["encounter", "course", "plan"], "kind": "assistencial", "limit": "internal"}, {"id": "neonatal", "label": "Evolução em neonatologia / UTIN", "grupo": "Pediatria e neonatologia", "secs": ["encounter", "neo", "growth", "history", "vitals", "exam", "labs", "dx", "course", "support", "treatment", "meds", "plan", "pending"], "req": ["encounter", "neo", "course", "support"], "kind": "assistencial", "limit": ""}, {"id": "evolucao-final", "label": "Evolução final / óbito hospitalar (registro clínico)", "grupo": "Terapia intensiva", "secs": ["encounter", "time", "admission", "reason", "history", "vitals", "exam", "labs", "dx", "course", "treatment", "support", "findings", "authorized"], "req": ["encounter", "course"], "kind": "assistencial", "limit": "Não é Declaração de Óbito; não infere causa, horário ou circunstância da morte."}, {"id": "exame-por-sistemas", "label": "Exame físico geral e por sistemas", "grupo": "Registros internos do prontuário", "secs": ["encounter", "weight", "vitals", "exam", "systems", "neuro", "findings", "dx", "plan"], "req": ["encounter", "exam"], "kind": "assistencial", "limit": "internal"}, {"id": "neuro-tce", "label": "Exame neurológico pediátrico após TCE", "grupo": "Registros internos do prontuário", "secs": ["encounter", "reason", "injury", "history", "weight", "vitals", "exam", "systems", "neuro", "labs", "dx", "course", "treatment", "plan", "instructions", "alarms", "pending"], "req": ["encounter", "injury", "neuro"], "kind": "assistencial", "limit": "internal+' Não calcula Glasgow nem normalidade de reflexos."}, {"id": "sus-apac", "label": "Exame ou procedimento ambulatorial no SUS (subsídio à APAC)", "grupo": "Ambulatório e atenção primária", "secs": ["encounter", "origin", "reason", "request", "exam", "labs", "dx", "treatment", "pending"], "req": ["request", "reason"], "kind": "externo", "limit": "supportForm"}, {"id": "encaminhamento", "label": "Guia de referência / carta de encaminhamento", "grupo": "Ambulatório e atenção primária", "secs": ["encounter", "destination", "reason", "history", "background", "allergies", "vitals", "exam", "labs", "dx", "course", "treatment", "meds", "plan", "pending"], "req": ["destination", "reason", "history"], "kind": "assistencial", "limit": ""}, {"id": "referencia-cirurgia-geral", "label": "Guia de referência à Cirurgia Geral", "grupo": "Ambulatório e atenção primária", "secs": ["clinicalRef", "destination", "findings", "procedure"], "req": ["reason", "exam"], "kind": "assistencial", "limit": "Destino do modelo: Cirurgia Geral. Não indica cirurgia nem presume avaliação do destino."}, {"id": "referencia-ortopedia", "label": "Guia de referência à Ortopedia", "grupo": "Ambulatório e atenção primária", "secs": ["clinicalRef", "destination", "injury", "findingLocal", "function", "support"], "req": ["reason", "findingLocal"], "kind": "assistencial", "limit": "Destino do modelo: Ortopedia. Confira serviço, lateralidade, achados e finalidade; não inferir fratura ou urgência."}, {"id": "pos-alta", "label": "Plano de cuidados pós-alta", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "discharge", "course", "meds", "instructions", "follow", "alarms", "pending", "plan"], "req": ["instructions", "follow"], "kind": "assistencial", "limit": ""}, {"id": "prorrogacao-internacao", "label": "Prorrogação de internação (justificativa clínica)", "grupo": "Internação hospitalar", "secs": ["admission", "encounter", "reason", "course", "vitals", "labs", "treatment", "support", "pending", "period", "plan"], "req": ["admission", "reason", "course", "period"], "kind": "externo", "limit": "supportForm"}, {"id": "reavaliacao", "label": "Reavaliação clínica para benefício ou reabilitação", "grupo": "Previdenciário e judicial", "secs": ["encounter", "reason", "exam", "labs", "dx", "course", "treatment", "function", "prognosis", "follow", "authorized"], "req": ["encounter", "course", "function"], "kind": "externo", "limit": "formal"}, {"id": "reavaliacao-clinica", "label": "Reavaliação médica após propedêutica", "grupo": "Registros internos do prontuário", "secs": ["admission", "growth", "weight", "vaccines", "neuro"], "req": ["encounter", "course", "plan"], "kind": "assistencial", "limit": "internal"}, {"id": "instrumento-alta", "label": "Registro administrativo de alta hospitalar", "grupo": "Internação hospitalar", "secs": ["origin", "admission", "discharge", "destination", "authorized"], "req": ["admission", "discharge"], "kind": "restrito", "limit": "Registro do período e do destino documentados. Não substitui o sumário clínico nem autentica a alta."}, {"id": "ppp-ltcat", "label": "Registro assistencial de exposição (subsídio a PPP / LTCAT)", "grupo": "Saúde ocupacional e esportiva", "secs": ["encounter", "activity", "accident", "history", "exam", "findings", "function", "authorized"], "req": ["activity", "accident"], "kind": "externo", "limit": "Não é PPP ou LTCAT; não certifica exposição, insalubridade, periculosidade ou aposentadoria especial."}, {"id": "cat-subsidio", "label": "Registro clínico de acidente para subsidiar CAT", "grupo": "Saúde ocupacional e esportiva", "secs": ["encounter", "origin", "activity", "accident", "injury", "exam", "findings", "treatment", "course", "function"], "req": ["encounter", "accident", "findings"], "kind": "externo", "limit": "Não comunica CAT, não reconhece nexo laboral e não substitui o formulário oficial."}, {"id": "checklist-cirurgico", "label": "Registro de conferência de cirurgia segura", "grupo": "Registros internos do prontuário", "secs": ["encounter", "reason", "procedure", "findingLocal", "consent", "equipment", "pending", "plan"], "req": ["encounter", "procedure", "consent"], "kind": "assistencial", "limit": "Não marca conferências como feitas nem substitui o checklist realizado pela equipe."}, {"id": "do-subsidio", "label": "Registro de evolução final para conferência da Declaração de Óbito", "grupo": "Terapia intensiva", "secs": ["encounter", "time", "origin", "course", "findings", "authorized"], "req": ["encounter", "course"], "kind": "assistencial", "limit": "Não é Declaração de Óbito. Não gera causa, CID, atestado, comunicação ao SIM ou documento de registro civil."}, {"id": "laudo-exame", "label": "Registro de resultados para laudo de exame", "grupo": "Especialidades e pareceres", "secs": ["encounter", "examDate", "procedure", "labs", "findings", "authorized", "manual"], "req": ["examDate", "procedure", "findings", "authorized"], "kind": "externo", "limit": "Não interpreta exames nem substitui o laudo do profissional responsável."}, {"id": "anestesia", "label": "Registro intraoperatório de anestesia e recuperação", "grupo": "Registros internos do prontuário", "secs": ["encounter", "admission", "reason", "exam", "vitals", "procedure", "support", "meds", "findings", "course", "plan", "pending"], "req": ["encounter", "procedure", "course"], "kind": "assistencial", "limit": "Registro interno baseado no ato documentado. Não libera alta anestésica nem calcula doses."}, {"id": "bpc", "label": "Relatório assistencial de funcionalidade para BPC", "grupo": "Previdenciário e judicial", "secs": ["encounter", "admission", "reason", "history", "exam", "labs", "course", "treatment", "function", "prognosis", "authorized"], "req": ["reason", "function", "course"], "kind": "externo", "limit": "Não é PPP nem parecer da avaliação biopsicossocial; não concede benefício."}, {"id": "acessibilidade", "label": "Relatório assistencial para acessibilidade ou deficiência", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "destination", "reason", "history", "exam", "labs", "dx", "function", "prognosis", "authorized", "manual"], "req": ["reason", "function"], "kind": "externo", "limit": "formal+' Não certifica elegibilidade para benefício ou documento oficial."}, {"id": "aee", "label": "Relatório assistencial para atendimento educacional especializado (AEE)", "grupo": "Pediatria e neonatologia", "secs": ["encounter", "reason", "growth", "function", "instructions", "plan", "follow"], "req": ["reason", "function"], "kind": "externo", "limit": "Foque repercussão funcional e recomendações documentadas. Não determina direito ou elegibilidade escolar."}, {"id": "psiquiatria-internacao", "label": "Relatório assistencial para avaliação de internação psiquiátrica", "grupo": "Especialidades e pareceres", "secs": ["encounter", "destination", "reason", "history", "exam", "dx", "treatment", "course", "alternatives", "consent", "plan", "authorized"], "req": ["reason", "exam", "course"], "kind": "externo", "limit": "A minuta não indica ou autoriza internação, não define modalidade e não efetua comunicação a autoridade. Use o procedimento oficial."}, {"id": "beneficio", "label": "Relatório assistencial para benefício previdenciário", "grupo": "Previdenciário e judicial", "secs": ["encounter", "admission", "reason", "history", "exam", "labs", "dx", "course", "treatment", "function", "prognosis", "period", "authorized"], "req": ["reason", "course", "function"], "kind": "externo", "limit": "formal+' Não substitui a perícia oficial nem concede benefício."}, {"id": "cobertura-junta", "label": "Relatório assistencial para divergência de cobertura / junta médica", "grupo": "Previdenciário e judicial", "secs": ["encounter", "destination", "reason", "request", "history", "labs", "treatment", "alternatives", "course", "function", "rationale"], "req": ["destination", "request", "reason"], "kind": "externo", "limit": "Não é parecer da junta, não arbitra cobertura, não protocola e não concede autorização."}, {"id": "readaptacao", "label": "Relatório assistencial para readaptação funcional", "grupo": "Saúde ocupacional e esportiva", "secs": ["encounter", "activity", "reason", "history", "exam", "function", "authorized", "follow"], "req": ["activity", "function", "authorized"], "kind": "externo", "limit": "Não emite ASO, não define aptidão ou nexo; informe só as limitações documentadas."}, {"id": "retorno-trabalho", "label": "Relatório assistencial para retorno ao trabalho", "grupo": "Saúde ocupacional e esportiva", "secs": ["encounter", "activity", "course", "function", "authorized", "follow"], "req": ["activity", "encounter", "function"], "kind": "externo", "limit": "Subsídio à avaliação ocupacional. Não é exame de retorno nem ASO; não libera retorno automaticamente."}, {"id": "assistencia-judicial", "label": "Relatório assistencial para solicitação judicial de cuidado", "grupo": "Previdenciário e judicial", "secs": ["encounter", "destination", "reason", "request", "history", "labs", "treatment", "alternatives", "course", "function", "rationale"], "req": ["destination", "request", "reason"], "kind": "externo", "limit": "Não é laudo pericial, não atesta elegibilidade e não ajuíza pedido."}, {"id": "internacao-circunstanciado", "label": "Relatório circunstanciado da internação", "grupo": "Internação hospitalar", "secs": ["admission", "encounter", "reason", "history", "labs", "dx", "course", "treatment", "meds", "support", "prognosis", "follow", "function", "authorized"], "req": ["admission", "course", "treatment", "prognosis"], "kind": "externo", "limit": "Diferente da nota de admissão. Inclua diagnóstico/CID somente com autorização expressa; confira a finalidade do documento."}, {"id": "acidente", "label": "Relatório clínico de acidente de trabalho", "grupo": "Saúde ocupacional e esportiva", "secs": ["encounter", "activity", "accident", "history", "exam", "labs", "dx", "treatment", "course", "function", "follow", "authorized"], "req": ["encounter", "accident", "course"], "kind": "externo", "limit": "formal+' Não substitui CAT nem estabelece nexo causal."}, {"id": "acidente-transito", "label": "Relatório clínico de atendimento após acidente de trânsito", "grupo": "Previdenciário e judicial", "secs": ["encounter", "origin", "accident", "injury", "history", "exam", "labs", "findings", "treatment", "course", "function"], "req": ["encounter", "accident", "findings"], "kind": "externo", "limit": "Não é laudo pericial de trânsito ou de seguro; não atribui culpa ou nexo."}, {"id": "dependencia-quimica", "label": "Relatório de acompanhamento em álcool e outras drogas", "grupo": "Especialidades e pareceres", "secs": ["encounter", "reason", "history", "background", "exam", "course", "treatment", "plan", "follow"], "req": ["reason", "history", "plan"], "kind": "externo", "limit": "Restrinja as informações à finalidade assistencial. Não deduz dependência, nexo ou incapacidade."}, {"id": "atendimento-prehospitalar", "label": "Relatório de atendimento pré-hospitalar / SAMU", "grupo": "Urgência e emergência", "secs": ["encounter", "origin", "reason", "accident", "vitals", "exam", "course", "treatment", "meds", "support", "destination", "transport", "pending"], "req": ["encounter", "course", "treatment"], "kind": "assistencial", "limit": "Não substitui a ficha oficial do serviço nem presume regulação ou aceite."}, {"id": "atencao-domiciliar", "label": "Relatório de atenção domiciliar / visita médica", "grupo": "Ambulatório e atenção primária", "secs": ["encounter", "origin", "reason", "history", "exam", "vitals", "course", "function", "support", "meds", "plan", "instructions", "follow"], "req": ["encounter", "course", "function"], "kind": "assistencial", "limit": "Não concede elegibilidade a programa ou serviço."}, {"id": "ocupacional", "label": "Relatório de avaliação ocupacional (subsídio ao ASO)", "grupo": "Saúde ocupacional e esportiva", "secs": ["encounter", "activity", "reason", "history", "exam", "labs", "function", "authorized", "manual"], "req": ["activity", "encounter", "authorized"], "kind": "externo", "limit": "formal+' Não emite ASO, aptidão ou inaptidão automaticamente."}, {"id": "continuidade", "label": "Relatório de continuidade do cuidado", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "discharge", "destination", "reason", "history", "dx", "course", "treatment", "meds", "support", "instructions", "follow", "alarms", "pending"], "req": ["destination", "course", "follow"], "kind": "assistencial", "limit": ""}, {"id": "paliativos", "label": "Relatório de cuidados paliativos e metas de cuidado", "grupo": "Terapia intensiva", "secs": ["encounter", "reason", "history", "course", "goals", "function", "support", "treatment", "consent", "plan", "instructions", "follow"], "req": ["course", "goals", "plan"], "kind": "assistencial", "limit": "Só registra metas, participantes e decisões documentadas. Não determina limitação terapêutica."}, {"id": "reabilitacao", "label": "Relatório de evolução em reabilitação", "grupo": "Especialidades e pareceres", "secs": ["admission", "encounter", "reason", "history", "exam", "function", "treatment", "course", "goals", "plan", "follow"], "req": ["admission", "course", "function"], "kind": "externo", "limit": "Diferencie evolução clínica, objetivos e dados da equipe; não subscreve avaliação alheia."}, {"id": "ceaf", "label": "Relatório de medicamento especializado (subsídio ao LME / CEAF)", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "reason", "history", "labs", "dx", "course", "treatment", "meds", "request", "alternatives", "prognosis"], "req": ["request", "reason", "alternatives"], "kind": "externo", "limit": "supportForm+' Nenhum esquema, CID ou falha terapêutica é inferido."}, {"id": "procedimento", "label": "Relatório de procedimento hospitalar", "grupo": "Internação hospitalar", "secs": ["encounter", "reason", "procedure", "findings", "vitals", "course", "treatment", "support", "plan", "instructions", "pending"], "req": ["procedure", "findings"], "kind": "assistencial", "limit": ""}, {"id": "o2-domiciliar", "label": "Relatório de suporte para oxigenoterapia domiciliar", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "discharge", "reason", "labs", "vitals", "support", "course", "function", "plan", "follow"], "req": ["reason", "labs", "support"], "kind": "externo", "limit": "Não prescreve fluxo, dispositivo ou indicação. Relata os dados documentados; o profissional valida o pedido."}, {"id": "qualidade-agregada", "label": "Relatório institucional de qualidade (dados agregados)", "grupo": "Documentos e continuidade do cuidado", "secs": ["manual"], "req": ["manual"], "kind": "coletivo", "limit": "Use só dados agregados e anônimos, com período, fonte, numerador e denominador. Não importa casos individuais."}, {"id": "circunstanciado", "label": "Relatório médico circunstanciado", "grupo": "Especialidades e pareceres", "secs": ["encounter", "admission", "reason", "history", "labs", "dx", "course", "treatment", "meds", "prognosis", "follow", "function", "authorized"], "req": ["admission", "course", "treatment", "prognosis"], "kind": "externo", "limit": "Revise a finalidade e o mínimo necessário; inclua CID apenas quando devidamente autorizado ou amparado."}, {"id": "geral", "label": "Relatório médico clínico geral / livre", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "destination", "reason", "complaint", "history", "background", "allergies", "vitals", "exam", "labs", "dx", "course", "treatment", "meds", "support", "plan", "instructions", "follow", "alarms", "pending", "prognosis", "function", "authorized"], "req": ["reason", "history"], "kind": "assistencial", "limit": ""}, {"id": "neurodesenvolvimento", "label": "Relatório médico de neurodesenvolvimento e aprendizagem", "grupo": "Pediatria e neonatologia", "secs": ["encounter", "reason", "growth", "history", "exam", "labs", "dx", "function", "plan", "instructions", "follow"], "req": ["encounter", "growth", "function"], "kind": "externo", "limit": "Não substitui avaliação psicopedagógica e não atribui diagnóstico ausente."}, {"id": "especializado", "label": "Relatório médico especializado", "grupo": "Especialidades e pareceres", "secs": ["encounter", "destination", "reason", "history", "exam", "labs", "dx", "treatment", "course", "prognosis", "function", "rationale", "authorized", "manual"], "req": ["reason", "history", "authorized"], "kind": "externo", "limit": "Não conclui diagnóstico, nexo ou prognóstico por conta própria."}, {"id": "processo", "label": "Relatório para sindicância ou processo administrativo", "grupo": "Previdenciário e judicial", "secs": ["encounter", "destination", "reason", "history", "exam", "labs", "course", "function", "authorized", "manual"], "req": ["destination", "reason", "authorized"], "kind": "externo", "limit": "formal+' Limite o conteúdo à finalidade do processo."}, {"id": "transporte", "label": "Relatório para transporte especial", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "destination", "reason", "function", "support", "authorized", "period", "manual"], "req": ["reason", "function"], "kind": "externo", "limit": "formal+' Não cria indicação de veículo, equipe ou nível de suporte."}, {"id": "isencoes-fiscais", "label": "Resumo clínico para instrução de avaliação de isenções", "grupo": "Previdenciário e judicial", "secs": ["encounter", "destination", "reason", "history", "exam", "labs", "function", "authorized"], "req": ["reason", "function"], "kind": "externo", "limit": "Apenas subsídio documental; não é perícia, formulário oficial ou declaração de elegibilidade fiscal."}, {"id": "pericia", "label": "Resumo clínico para perícia administrativa ou judicial", "grupo": "Previdenciário e judicial", "secs": ["encounter", "destination", "reason", "history", "exam", "labs", "dx", "course", "function", "authorized", "manual"], "req": ["destination", "reason", "function"], "kind": "externo", "limit": "formal+' Não é laudo médico-pericial e não atribui incapacidade ou nexo."}, {"id": "segunda-opiniao", "label": "Segunda opinião / avaliação multidisciplinar", "grupo": "Especialidades e pareceres", "secs": ["encounter", "destination", "reason", "background", "history", "exam", "labs", "dx", "authorized", "plan", "pending"], "req": ["reason", "history", "authorized"], "kind": "externo", "limit": "Se houver mais de uma opinião, identifique o autor de cada avaliação."}, {"id": "vacinacao", "label": "Situação vacinal para escola (minuta)", "grupo": "Pediatria e neonatologia", "secs": ["encounter", "vaccines", "authorized", "manual"], "req": ["encounter", "vaccines"], "kind": "externo", "limit": "formal+' Conferir a caderneta; não deduz vacinação completa."}, {"id": "dispensacao-pos-alta", "label": "Solicitação assistencial de medicamento para uso domiciliar", "grupo": "Documentos e continuidade do cuidado", "secs": ["encounter", "discharge", "reason", "history", "course", "treatment", "meds", "request", "instructions", "follow"], "req": ["discharge", "request", "reason"], "kind": "externo", "limit": "supportForm+' Não substitui receita."}, {"id": "exames", "label": "Solicitação de exames (minuta)", "grupo": "Ambulatório e atenção primária", "secs": ["encounter", "reason", "request", "manual"], "req": ["request", "reason"], "kind": "externo", "limit": "formal"}, {"id": "solicitacao-internacao", "label": "Solicitação de internação / vaga hospitalar (subsídio à AIH)", "grupo": "Internação hospitalar", "secs": ["encounter", "origin", "reason", "destination", "resource", "regulation", "vitals", "exam", "labs", "dx", "course", "treatment", "support", "plan", "pending"], "req": ["origin", "reason", "course", "resource"], "kind": "assistencial", "limit": "supportForm"}, {"id": "tiss-opme", "label": "Solicitação de OPME (subsídio à guia)", "grupo": "Internação hospitalar", "secs": ["encounter", "reason", "exam", "labs", "findings", "procedure", "equipment", "alternatives", "pending", "manual"], "req": ["procedure", "equipment", "reason"], "kind": "externo", "limit": "supportForm"}, {"id": "tiss-quimio", "label": "Solicitação de quimioterapia (subsídio TISS)", "grupo": "Especialidades e pareceres", "secs": ["encounter", "origin", "reason", "history", "labs", "dx", "treatment", "course", "oncology", "pending"], "req": ["reason", "oncology", "course"], "kind": "externo", "limit": "supportForm+' Não prescreve esquemas."}, {"id": "tiss-radio", "label": "Solicitação de radioterapia (subsídio TISS)", "grupo": "Especialidades e pareceres", "secs": ["encounter", "origin", "reason", "history", "labs", "dx", "treatment", "course", "oncology", "pending"], "req": ["reason", "oncology", "course"], "kind": "externo", "limit": "supportForm+' Não define dose ou fracionamento."}, {"id": "tiss-spsadt", "label": "SP/SADT de plano de saúde (subsídio à guia TISS)", "grupo": "Ambulatório e atenção primária", "secs": ["encounter", "origin", "reason", "request", "labs", "manual"], "req": ["request", "reason"], "kind": "externo", "limit": "supportForm"}, {"id": "risco-ocupacional", "label": "Subsídio clínico para avaliação de risco ocupacional", "grupo": "Saúde ocupacional e esportiva", "secs": ["encounter", "activity", "accident", "reason", "function", "authorized", "manual"], "req": ["activity", "reason", "authorized"], "kind": "externo", "limit": "formal+' Não substitui avaliação ambiental de periculosidade ou insalubridade."}, {"id": "parecer-pericial", "label": "Subsídio documental para parecer pericial", "grupo": "Previdenciário e judicial", "secs": ["destination", "reason", "request", "exam", "labs", "function", "authorized", "manual"], "req": ["request", "reason", "authorized"], "kind": "externo", "limit": "formal+' A fundamentação e a conclusão são do profissional competente."}, {"id": "parecer", "label": "Subsídio para parecer técnico especializado", "grupo": "Especialidades e pareceres", "secs": ["destination", "reason", "request", "history", "exam", "labs", "dx", "authorized", "manual"], "req": ["request", "reason", "authorized"], "kind": "externo", "limit": "A análise, fundamentação e conclusão são do parecerista."}, {"id": "alta-uti", "label": "Sumário de alta da UTI", "grupo": "Terapia intensiva", "secs": ["admission", "discharge", "destination", "reason", "dx", "vitals", "course", "support", "labs", "treatment", "meds", "plan", "instructions", "pending"], "req": ["destination", "admission", "discharge", "course"], "kind": "assistencial", "limit": ""}, {"id": "alta-ps", "label": "Sumário de alta do pronto-socorro", "grupo": "Urgência e emergência", "secs": ["encounter", "discharge", "clinical"], "req": ["encounter", "course", "instructions"], "kind": "assistencial", "limit": ""}, {"id": "alta", "label": "Sumário de alta hospitalar", "grupo": "Internação hospitalar", "secs": ["admission", "discharge", "clinical"], "req": ["admission", "discharge", "course", "instructions"], "kind": "assistencial", "limit": ""}, {"id": "transferencia", "label": "Transferência inter-hospitalar", "grupo": "Urgência e emergência", "secs": ["encounter", "origin", "destination", "reason", "complaint", "history", "background", "allergies", "vitals", "exam", "labs", "dx", "course", "treatment", "meds", "support", "plan", "instructions", "follow", "alarms", "pending", "resource", "regulation", "transport"], "req": ["destination", "reason", "vitals", "course"], "kind": "assistencial", "limit": ""}, {"id": "transferencia-interna", "label": "Transferência interna entre setores", "grupo": "Internação hospitalar", "secs": ["destination", "reason", "encounter", "clinical"], "req": ["destination", "reason", "course"], "kind": "assistencial", "limit": ""}], SEC={"encounter": "Data do atendimento", "origin": "Origem", "destination": "Destino", "reason": "Motivo / finalidade", "complaint": "Queixa principal", "history": "História clínica", "background": "Antecedentes", "allergies": "Alergias", "vitals": "Sinais vitais", "exam": "Exame físico", "systems": "Exame por sistemas", "labs": "Exames complementares", "dx": "Hipóteses / diagnóstico", "cid": "CID", "course": "Evolução", "treatment": "Tratamento instituído", "meds": "Medicações", "support": "Suporte", "plan": "Plano", "instructions": "Orientações", "follow": "Retorno / seguimento", "alarms": "Sinais de alarme", "pending": "Pendências", "procedure": "Procedimento", "findings": "Achados", "admission": "Admissão", "discharge": "Alta", "period": "Período", "authorized": "Período autorizado", "resource": "Recursos / suporte", "regulation": "Regulação", "transport": "Transporte", "growth": "Crescimento", "weight": "Peso", "neo": "Dados neonatais", "vaccines": "Vacinas", "neuro": "Exame neurológico", "oncology": "Dados oncológicos", "activity": "Atividade / função", "function": "Funcionalidade", "goals": "Metas", "prognosis": "Prognóstico", "equipment": "Equipamentos", "accident": "Acidente", "injury": "Lesão", "consent": "Consentimento", "companion": "Acompanhante", "request": "Solicitação", "rationale": "Justificativa", "alternatives": "Alternativas", "examDate": "Data do exame", "findingLocal": "Achado e local", "manual": "Relato (livre)", "time": "Hora"};
+var sel=document.getElementById('model'), busca=document.getElementById('model-search'),
+    conta=document.getElementById('model-count'), dica=document.getElementById('model-hint'),
+    caso=document.getElementById('caso'), out=document.getElementById('saida'),
+    status=document.getElementById('status'), nota=document.getElementById('note'),
+    rev=document.getElementById('review'),
+    cpf=document.getElementById('opt-cpf'), cid=document.getElementById('opt-cid'),
+    raw=document.getElementById('opt-raw');
 
-var elTipos=document.getElementById('tipos');
-var elCampos=document.getElementById('campos');
-var papel=document.getElementById('papel');
-var cont=document.getElementById('cont');
-var msg=document.getElementById('msg');
+var atual=TPL[0];
 
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function esc(s){return String(s==null?'':s);}
+function msg(t,prob){nota.textContent=t;nota.classList.toggle('problema',!!prob);}
 
-/* ---- constrói a grade de tipos ---- */
-TIPOS.forEach(function(t){
-  var b=document.createElement('button');
-  b.type='button'; b.className='tipo'+(t[0]===tipoAtual?' on':'');
-  b.dataset.t=t[0];
-  b.innerHTML='<b>'+esc(t[1])+'</b><small>'+esc(t[2])+'</small>';
-  b.addEventListener('click',function(){
-    tipoAtual=t[0];
-    Array.prototype.forEach.call(elTipos.children,function(c){c.classList.toggle('on',c===b);});
-    montaCampos(); atualiza();
+/* ---------- lista de modelos ---------- */
+function montaLista(){
+  var q=busca.value.trim().toLowerCase();
+  var lista=TPL.filter(function(t){return !q||t.label.toLowerCase().indexOf(q)>=0||t.grupo.toLowerCase().indexOf(q)>=0;});
+  sel.innerHTML='';
+  var gAnt=null, og=null;
+  lista.forEach(function(t){
+    if(t.grupo!==gAnt){
+      og=document.createElement('optgroup'); og.label=t.grupo;
+      sel.appendChild(og); gAnt=t.grupo;
+    }
+    var o=document.createElement('option'); o.value=t.id; o.textContent=t.label; og.appendChild(o);
   });
-  elTipos.appendChild(b);
-});
-
-/* ---- campos do tipo ---- */
-function montaCampos(){
-  var t=TIPOS.filter(function(x){return x[0]===tipoAtual;})[0];
-  var html='<div class="grupo"><h2>Paciente</h2><div class="dupla">';
-  FIXOS.forEach(function(f,i){
-    html+='<div class="campo"><label for="f_'+f[0]+'">'+esc(f[1])+'</label>'+
-      '<input id="f_'+f[0]+'" data-fixo="'+f[0]+'" type="'+f[3]+'" placeholder="'+esc(f[2])+'">'+
-      '</div>';
-  });
-  html+='</div></div>';
-  t[3].forEach(function(s){
-    html+='<div class="campo"><label for="c_'+s[0]+'">'+esc(s[1])+
-      (s[3]?' <em title="obrigatório">*</em>':'')+'</label>'+
-      '<textarea id="c_'+s[0]+'" data-sec="'+s[0]+'" placeholder="'+esc(s[2])+'"></textarea></div>';
-  });
-  elCampos.innerHTML=html;
-  Array.prototype.forEach.call(elCampos.querySelectorAll('input,textarea'),function(e){
-    e.addEventListener('input',atualiza);
-  });
-  // restaura: campos do paciente (globais) + texto deste tipo
-  Object.keys(guardado).forEach(function(k){
-    var e=document.getElementById(k);
-    if(e) e.value=guardado[k];
-  });
-  var t2=porTipo[tipoAtual]||{};
-  Object.keys(t2).forEach(function(k){
-    var e=document.getElementById(k);
-    if(e) e.value=t2[k];
-  });
-  aplicaMedicoPadrao();
+  conta.textContent=lista.length+(lista.length===1?' modelo':' modelos')+' em ordem alfabética';
+  if(!lista.some(function(t){return t.id===atual.id;})&&lista.length){ atual=lista[0]; sel.value=atual.id; }
+  else sel.value=atual.id;
+  achaAtual();
+}
+function achaAtual(){
+  var t=TPL.filter(function(x){return x.id===sel.value;})[0];
+  if(t) atual=t;
+  dica.textContent=atual.limit||'Modelo assistencial. O gerador organiza as informações registradas, sem inferir diagnóstico ou conduta.';
+  cpf.disabled=(atual.kind==='coletivo');
+  cid.disabled=(atual.kind==='coletivo'||atual.kind==='restrito');
+  raw.disabled=(atual.kind!=='assistencial');
+  if(cpf.disabled)cpf.checked=false;
+  if(cid.disabled)cid.checked=false;
+  if(raw.disabled)raw.checked=false;
+  valida();
 }
 
-var guardado={};          // campos fixos (valem para todos os tipos)
-var porTipo={};            // texto de cada tipo, preservado ao trocar
-function aplicaMedicoPadrao(){
-  var m=document.getElementById('f_medico');
-  if(m&&!m.value) m.value='Dr. Iago Vildete Almeida Chaves · CRM-MG 87901';
-  var d=document.getElementById('f_data');
-  if(d&&!d.value){
-    var n=new Date();
-    n.setMinutes(n.getMinutes()-n.getTimezoneOffset());
-    d.value=n.toISOString().slice(0,16);
+/* ---------- leitura do caso: "Rótulo: valor" ---------- */
+var SINON = {
+ enc:['data','data do atendimento','atendimento','hora'],
+ origin:['origem','procedente','unidade de origem','servico de origem'],
+ destination:['destino','destinatario','encaminhado para','referencia','servico de destino'],
+ reason:['motivo','finalidade','indicacao','motivo da transferencia','motivo da internacao','motivo do encaminhamento'],
+ complaint:['queixa','qp','queixa principal'],
+ history:['historia','hda','historia clinica','historia da doenca atual','anamnese'],
+ background:['antecedentes','comorbidades','hpp','historico','antecedentes pessoais'],
+ allergies:['alergia','alergias'],
+ vitals:['sinais vitais','sinais','sv','pa','fc','fr','tax','sato2'],
+ exam:['exame','exame fisico','ef','exame fisico geral'],
+ systems:['sistemas','exame por sistemas'],
+ labs:['exames','laboratorio','labs','exames complementares','hemograma'],
+ dx:['diagnostico','hipoteses','hipotese diagnostica','dx','impressao'],
+ cid:['cid','cid-10'],
+ course:['evolucao','curso','evolucao clinica'],
+ treatment:['tratamento','conduta','terapeutica'],
+ meds:['medicacoes','medicamentos','prescricao','medicacao em uso'],
+ support:['suporte','drogas','vasoativas','suporte hemodinamico'],
+ plan:['plano','planejamento'],
+ instructions:['orientacoes','recomendacoes','cuidados'],
+ follow:['retorno','seguimento','reavaliacao'],
+ alarms:['alarme','sinais de alarme','sinais de perigo'],
+ pending:['pendencias','pendente','exames pendentes'],
+ procedure:['procedimento','tecnica'],
+ findings:['achados','achado'],
+ admission:['admissao','internacao'],
+ discharge:['alta','data da alta'],
+ weight:['peso','peso kg'],
+ growth:['crescimento','curva'],
+ neuro:['neuro','neurologico','exame neurologico'],
+ vaccines:['vacinas','vacinacao'],
+ companion:['acompanhante','responsavel'],
+ manual:['relato','caso','texto','descricao']
+};
+function norm(t){
+  return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();
+}
+var IDENT=/^\s*(paciente|nome|nome do paciente|idade|peso|peso kg|cpf|data de nascimento|dn|registro|prontuario)\s*:/i;
+function leCaso(txt){
+  var campos={}, soltos=[];
+  txt.split(/\n+/).forEach(function(linha){
+    if(IDENT.test(linha)) return;          // identificação tem tratamento próprio
+    var m=linha.match(/^\s*([^:]{2,60}):\s*(.+)$/);
+    if(m){
+      var rot=norm(m[1]), v=m[2].trim();
+      var achou=null;
+      // 1º) igualdade exata
+      Object.keys(SINON).forEach(function(sec){
+        if(achou) return;
+        if(SINON[sec].some(function(s){return rot===norm(s);})) achou=sec;
+      });
+      // 2º) começa com o sinônimo (mais seguro que "contém")
+      if(!achou){
+        Object.keys(SINON).forEach(function(sec){
+          if(achou) return;
+          if(SINON[sec].some(function(s){return rot.indexOf(norm(s))===0;})) achou=sec;
+        });
+      }
+      if(achou){ campos[achou]=(campos[achou]?campos[achou]+'\n':'')+v; }
+      else { soltos.push(linha.trim()); }
+    } else if(linha.trim()){ soltos.push(linha.trim()); }
+  });
+  return {campos:campos, soltos:soltos};
+}
+
+/* ---------- monta a minuta ---------- */
+function gera(){
+  var t=atual;
+  if(!caso.value.trim()){
+    msg('Cole o caso ou o prontuário para gerar a minuta.',true);
+    out.value=''; out.disabled=true; status.textContent='Sem minuta'; valida(); return;
   }
+  var L=leCaso(caso.value);
+  var linhas=[];
+  linhas.push('MINUTA PARA REVISÃO PROFISSIONAL');
+  linhas.push(t.label.toUpperCase());
+  linhas.push('');
+  linhas.push('A CONFERIR ANTES DA EMISSÃO');
+  linhas.push('');
+  // (a identidade entra logo abaixo, depois de montada)
+  var posIdent = linhas.length;
+
+  if(t.kind==='coletivo'){
+    linhas.push('RELATO (dados agregados)');
+    linhas.push((L.campos.manual||caso.value).trim());
+    linhaOK(linhas,t);
+    return;
+  }
+
+  // identidade: paciente / idade / peso / data, lidos do próprio caso
+  var ident=[];
+  function pega(rotulos){
+    var re=new RegExp('^\\s*(?:'+rotulos.join('|')+')\\s*:\\s*(.+)$','im');
+    var m=caso.value.match(re); return m?m[1].trim():'';
+  }
+  var nome=pega(['paciente','nome do paciente','nome']);
+  var idade=pega(['idade','idade cronologica']);
+  var peso=pega(['peso','peso kg']);
+  if(nome&&!cpf.checked) ident.push('Paciente: '+nome);
+  if(idade) ident.push('Idade: '+idade);
+  if(peso) ident.push('Peso: '+peso);
+  if(cpf.checked) ident.push('CPF: (omitido neste documento)');
+
+  if(ident.length){ linhas = linhas.slice(0,posIdent).concat(ident,['']).concat(linhas.slice(posIdent)); }
+  var usadas=0, faltando=[];
+  t.secs.forEach(function(sec){
+    var rot=SEC[sec]||sec;
+    var v=L.campos[sec];
+    if(!v&&(sec==='cid')) {
+      if(cid.checked) v='(CID a confirmar)';
+    }
+    if(v){ usadas++; linhas.push(rot.toUpperCase()); linhas.push(v.trim()); linhas.push(''); }
+    else if(t.req.indexOf(sec)>=0){ faltando.push(rot); }
+  });
+
+  // texto que não casou com nenhum rótulo vai para "informações adicionais"
+  L.soltos = L.soltos.filter(function(l){
+    return !/^\s*(paciente|nome|idade|peso|cpf)\s*:/i.test(l);
+  });
+  if(L.soltos.length){
+    linhas.push('INFORMAÇÕES ADICIONAIS');
+    linhas.push(L.soltos.join('\n'));
+    linhas.push('');
+  }
+  if(t.kind==='externo'||t.kind==='restrito'){
+    linhas.push('---');
+    linhas.push('Documento gerado para revisão. Não atesta fatos nem substitui o documento oficial.');
+  }
+  while(linhas.length&&linhas[linhas.length-1]==='') linhas.pop();
+  out.value=linhas.join('\n');
+  out.disabled=false;
+  status.textContent='Minuta gerada';
+  rev.checked=false; rev.disabled=false;
+  var av=[];
+  if(faltando.length) av.push('Faltam: '+faltando.join(', '));
+  if(usadas===0) av.push('Nenhum rótulo reconhecido — o texto foi para Informações adicionais.');
+  msg(av.length?av.join(' · '):'Revise e marque a conferência para liberar cópia e impressão.', av.length>0);
+  valida();
+}
+function linhaOK(linhas,t){
+  out.value=linhas.join('\n'); out.disabled=false;
+  status.textContent='Minuta gerada'; rev.checked=false; rev.disabled=false;
+  msg('Revise e marque a conferência para liberar cópia e impressão.'); valida();
 }
 
-/* ---- prévia ---- */
-function dataBR(v){
-  if(!v) return '';
-  var p=v.split('T');
-  var d=p[0].split('-');
-  if(d.length!==3) return v;
-  return d[2]+'/'+d[1]+'/'+d[0]+(p[1]?' às '+p[1]:'');
-}
-function atualiza(){
-  // guarda: fixos em `guardado`, texto em `porTipo[tipoAtual]`
-  guardado={};
-  porTipo[tipoAtual]=porTipo[tipoAtual]||{};
-  Array.prototype.forEach.call(elCampos.querySelectorAll('input,textarea'),function(e){
-    if(!e.id) return;
-    if(e.hasAttribute('data-fixo')) guardado[e.id]=e.value;
-    else porTipo[tipoAtual][e.id]=e.value;
-  });
-  var t=TIPOS.filter(function(x){return x[0]===tipoAtual;})[0];
-  var id=[];
-  FIXOS.forEach(function(f){
-    var v=val('f_'+f[0]);
-    if(f[0]==='data') v=dataBR(v);
-    if(v) id.push('<div><b>'+esc(f[1])+'</b><span>'+esc(v)+'</span></div>');
-  });
-  var corpo='';
-  var faltando=0;
-  t[3].forEach(function(s){
-    var v=val('c_'+s[0]);
-    if(!v&&s[3]) faltando++;
-    corpo+='<section><h3>'+esc(s[1])+'</h3>'+
-      (v?'<p>'+esc(v)+'</p>':'<p class="vazio">—</p>')+'</section>';
-  });
-  papel.innerHTML=
-    '<header><p class="tit">'+esc(t[1])+'</p>'+
-    '<p class="sub2">Acervo clínico pediátrico · documento gerado pelo médico</p></header>'+
-    '<div class="id">'+(id.join('')||'<div><b>Paciente</b><span class="vazio">—</span></div>')+'</div>'+
-    corpo+
-    '<div class="assin">'+(val('f_medico')||'_________________________')+'</div>';
-  var total=t[3].length;
-  cont.textContent=(total-faltando)+' de '+total+' campos · '+
-    papel.innerText.trim().split(/\s+/).length+' palavras';
+/* ---------- liberação ---------- */
+function valida(){
+  var ok=rev.checked&&!!out.value.trim();
+  document.getElementById('copy').disabled=!ok;
+  document.getElementById('print').disabled=!ok;
 }
 
-/* ---- ações ---- */
-document.getElementById('imprimir').addEventListener('click',function(){window.print();});
-document.getElementById('copiar').addEventListener('click',function(){
-  var txt=papel.innerText.replace(/\n{3,}/g,'\n\n').trim();
-  navigator.clipboard.writeText(txt).then(function(){
-    msg.textContent='Texto copiado.';
-    setTimeout(function(){msg.textContent='';},2500);
-  }).catch(function(){ msg.textContent='Não foi possível copiar — selecione manualmente.'; });
+/* ---------- eventos ---------- */
+sel.addEventListener('change',achaAtual);
+busca.addEventListener('input',montaLista);
+busca.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&busca.value){busca.value='';montaLista();}
 });
-document.getElementById('limpar').addEventListener('click',function(){
-  guardado={}; porTipo={};
-  Array.prototype.forEach.call(elCampos.querySelectorAll('input,textarea'),function(e){e.value='';});
-  aplicaMedicoPadrao(); atualiza();
-  msg.textContent='Campos limpos.';
-  setTimeout(function(){msg.textContent='';},2000);
+document.getElementById('gerar').addEventListener('click',gera);
+caso.addEventListener('input',function(){
+  if(out.value){ status.textContent='Desatualizada'; rev.checked=false; rev.disabled=true; valida();
+    msg('A entrada mudou. Gere uma nova minuta.',true); }
 });
+rev.addEventListener('change',valida);
+document.getElementById('copy').addEventListener('click',function(){
+  navigator.clipboard.writeText(out.value).then(function(){
+    msg('Texto copiado.');
+  }).catch(function(){ msg('Não foi possível copiar — selecione o texto.',true); });
+});
+document.getElementById('print').addEventListener('click',function(){window.print();});
+[cpf,cid,raw].forEach(function(c){c.addEventListener('change',function(){ if(out.value) gera(); });});
 
-montaCampos(); atualiza();
-window.__TESTE={tipos:TIPOS.length,campos:tipoAtual,ok:TIPOS.length===6};
+/* exemplo */
+caso.placeholder='Paciente: (nome)\nIdade: 6 anos\nData do atendimento: 14/02/2026\nDestino: Hospital de Referência\nMotivo: necessidade de avaliação hospitalar\nHistória clínica: tosse e febre desde ontem\nSinais vitais: FC 105, FR 24, SatO2 97% em ar ambiente\nExame físico: alerta, hidratado\nHipóteses: quadro respiratório em investigação\nConduta: mantido em observação';
+
+montaLista(); valida();
+window.__TESTE={modelos:TPL.length,ok:TPL.length===94};
 })();
 </script>
 </body></html>
