@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatórios Médicos — Acervo Pediátrico</title>
+<meta name="description" content="Monta evolução, admissão, alta, transferência, relatório e descrição de procedimento com prévia ao vivo, impressão em PDF e cópia em texto.">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0a0a0a;--bg2:#111;--bg3:#161616;--fg:#f5f4f1;--mut:#8d8b85;--dim:#5a5852;
+--line:#232323;--line2:#333;--ac:#e8e4d9;--ok:#3ddc97;--al:#ff8a4d;
+--pad:clamp(14px,3vw,30px);--mono:ui-monospace,Menlo,Consolas,monospace;
+--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font-family:inherit}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.95);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);padding:10px var(--pad);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
+.marca i{width:26px;height:26px;border-radius:6px;background:var(--ac);color:#0a0a0a;
+display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.marca span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;
+color:var(--mut);text-transform:uppercase}
+.acoes{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.bt{border:1px solid var(--line2);padding:8px 13px;font-size:11.5px;font-weight:700;
+letter-spacing:.06em;text-transform:uppercase;min-height:38px;transition:.15s;white-space:nowrap}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.bt.prim{background:var(--ac);border-color:var(--ac);color:#0a0a0a}
+.bt.prim:hover{background:#fff;border-color:#fff;color:#0a0a0a}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;
+min-height:calc(100vh - 58px)}
+.lado{padding:var(--pad);border-right:1px solid var(--line);overflow:auto}
+.lado:last-child{border-right:0;background:var(--bg2)}
+
+/* tipo */
+h1{margin:0 0 4px;font-size:clamp(19px,2.4vw,26px);letter-spacing:-.03em;font-weight:800}
+.sub{margin:0 0 18px;color:var(--mut);font-size:12.5px}
+.grade-tipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin-bottom:20px}
+.tipo{border:1px solid var(--line2);background:var(--bg3);padding:10px 11px;text-align:left;
+transition:.15s;min-height:60px}
+.tipo b{display:block;font-size:12.5px;line-height:1.25;margin-bottom:3px}
+.tipo small{display:block;font-size:10.5px;color:var(--dim);line-height:1.3}
+.tipo:hover{border-color:var(--ac)}
+.tipo.on{background:var(--ac);border-color:var(--ac);color:#0a0a0a}
+.tipo.on small{color:#3a3a34}
+
+/* campos */
+.grupo{margin-bottom:16px;border-top:1px solid var(--line);padding-top:14px}
+.grupo h2{margin:0 0 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
+text-transform:uppercase;color:var(--mut);font-weight:700}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.campo{display:grid;gap:4px;margin-bottom:9px}
+.campo label{font-size:11px;font-weight:700;color:var(--mut);display:flex;gap:5px;align-items:baseline}
+.campo label em{font-style:normal;color:var(--al);font-size:13px;line-height:1}
+.campo input,.campo textarea,.campo select{
+ background:var(--bg3);border:1px solid var(--line2);color:var(--fg);
+ font-size:13.5px;padding:9px 10px;border-radius:0;outline:none;width:100%;min-height:40px}
+.campo textarea{resize:vertical;min-height:74px;line-height:1.5;font-family:var(--sans)}
+.campo input::placeholder,.campo textarea::placeholder{color:#4a4844;font-size:12.5px}
+.campo input:focus,.campo textarea:focus,.campo select:focus{border-color:var(--ac)}
+.campo input[aria-invalid=true],.campo textarea[aria-invalid=true]{border-color:#8d3b3b}
+.dica{font-size:10px;color:var(--dim);font-family:var(--mono);letter-spacing:.04em}
+
+/* prévia */
+.prev-top{display:flex;align-items:center;justify-content:space-between;gap:12px;
+margin-bottom:12px;flex-wrap:wrap}
+.prev-top h2{margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
+text-transform:uppercase;color:var(--mut)}
+.cont{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
+.papel{background:#fff;color:#111;padding:clamp(16px,2.6vw,30px);
+min-height:420px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-family:Georgia,"Times New Roman",serif;
+font-size:12.5px;line-height:1.62}
+.papel header{border-bottom:1.5px solid #111;padding-bottom:9px;margin-bottom:14px}
+.papel .tit{font-family:var(--sans);font-size:15px;font-weight:800;letter-spacing:.06em;
+text-transform:uppercase;margin:0 0 3px}
+.papel .sub2{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#555;
+text-transform:uppercase;margin:0}
+.papel .id{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-bottom:12px;
+font-size:11.5px;border-bottom:1px dotted #bbb;padding-bottom:9px}
+.papel .id div{display:flex;gap:6px}
+.papel .id b{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+color:#666;min-width:62px;padding-top:1px}
+.papel section{margin-bottom:11px}
+.papel section h3{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;
+text-transform:uppercase;color:#000;margin:0 0 3px;border-bottom:1px solid #ddd;padding-bottom:2px}
+.papel section p{margin:0;white-space:pre-wrap;word-wrap:break-word}
+.papel .assin{margin-top:22px;border-top:1px solid #111;padding-top:7px;text-align:center;
+font-size:11px}
+.papel .vazio{color:#999;font-style:italic}
+
+/* rodapé de ações */
+.rodape{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.msg{font-family:var(--mono);font-size:10px;color:var(--ok);min-height:14px}
+
+@media(max-width:980px){
+ .wrap{grid-template-columns:1fr}
+ .lado{border-right:0;border-bottom:1px solid var(--line)}
+ .dupla{grid-template-columns:1fr}
+}
+@media print{
+ body{background:#fff}
+ .topo,.lado:first-child,.prev-top,.rodape,.msg{display:none!important}
+ .wrap{grid-template-columns:1fr;min-height:auto}
+ .lado:last-child{padding:0;background:#fff}
+ .papel{box-shadow:none;padding:0;min-height:0}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="#"><i>▶</i><div>Relatórios Médicos<span>documento clínico</span></div></a>
+  <div class="acoes">
+    <button class="bt" id="limpar" type="button">Limpar</button>
+    <button class="bt" id="copiar" type="button">Copiar texto</button>
+    <button class="bt prim" id="imprimir" type="button">Imprimir / PDF</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="lado">
+    <h1>Escolha o documento</h1>
+    <p class="sub">Preencha os campos e a prévia se monta à direita. Nada é enviado para fora do navegador.</p>
+    <div class="grade-tipos" id="tipos"></div>
+    <div id="campos"></div>
+    <div class="rodape"><span class="msg" id="msg" role="status" aria-live="polite"></span></div>
+  </section>
+
+  <section class="lado">
+    <div class="prev-top">
+      <h2>Prévia do documento</h2>
+      <span class="cont" id="cont"></span>
+    </div>
+    <article class="papel" id="papel"></article>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var TIPOS=[["evolucao", "Evolução médica", "Registro diário do paciente internado", [["subjetivo", "Subjetivo / queixa", "Refere melhora da dor…", true], ["objetivo", "Exame físico", "REG, afebril, PA 100/60, FC 98, SatO2 97% em AA…", true], ["exames", "Exames complementares", "Hb 11,2 · Leucócitos 9.800 (bastões 2%) · PCR 3,1", false], ["conduta", "Conduta", "Mantido esquema antibiótico. Programada reavaliação laboratorial em 48 h.", true]]], ["admissao", "Admissão / anamnese", "História, exame e impressão inicial", [["queixa", "Queixa principal e duração", "Febre há 3 dias e tosse", true], ["hda", "História da doença atual", "Início, evolução, fatores de melhora/piora, tratamentos prévios…", true], ["antec", "Antecedentes", "Patologias, internações, alergias, medicações em uso, vacinas", false], ["exame", "Exame físico", "Geral e por aparelhos", true], ["impressao", "Impressão diagnóstica", "Hipóteses em ordem de probabilidade", true]]], ["alta", "Sumário de alta", "O que aconteceu e o que seguir", [["motivo", "Motivo da internação", "", true], ["evolucao", "Evolução durante a internação", "Procedimentos, intercorrências, resposta ao tratamento", true], ["diagnosticos", "Diagnósticos de alta", "CIDs principais e secundários", true], ["medicacao", "Medicações na alta", "Nome, dose, via, intervalo e duração", true], ["orientacoes", "Orientações e retorno", "Cuidados, sinais de alarme e data de retorno", true]]], ["transferencia", "Transferência", "Para outra unidade ou serviço", [["motivo", "Motivo da transferência", "Necessidade de UTI, vaga, complexidade", true], ["resumo", "Resumo clínico", "Quadro, exames relevantes e tratamentos instituídos", true], ["estado", "Estado atual", "Sinais vitais, suporte, drogas em uso", true], ["pendencias", "Pendências e exames aguardando", "", false]]], ["relatorio", "Relatório médico", "Documento para fins administrativos ou perícia", [["finalidade", "Finalidade", "Acompanhamento, afastamento, perícia, encaminhamento", true], ["diagnostico", "Diagnóstico", "Descrição e CID", true], ["historico", "Histórico e tratamento", "Desde o início, com datas", true], ["conclusao", "Conclusão e recomendação", "", true]]], ["procedimento", "Descrição de procedimento", "Registro técnico do ato", [["indicacao", "Indicação", "", true], ["tecnica", "Técnica", "Material, acesso, etapas, intercorrências", true], ["achados", "Achados", "", false], ["conclusao", "Conclusão", "", true]]]];
+var FIXOS=[["nome", "Paciente", "Nome completo", "text"], ["prontuario", "Prontuário", "Nº", "text"], ["idade", "Idade", "2a 5m 12d", "text"], ["peso", "Peso", "12,5", "text"], ["leito", "Leito / unidade", "Enf. 302 · UPA Norte", "text"], ["data", "Data e hora", "", "datetime-local"], ["medico", "Médico responsável", "Dr. Iago Vildete Almeida Chaves · CRM-MG 87901", "text"]];
+var tipoAtual='evolucao';
+
+var elTipos=document.getElementById('tipos');
+var elCampos=document.getElementById('campos');
+var papel=document.getElementById('papel');
+var cont=document.getElementById('cont');
+var msg=document.getElementById('msg');
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+
+/* ---- constrói a grade de tipos ---- */
+TIPOS.forEach(function(t){
+  var b=document.createElement('button');
+  b.type='button'; b.className='tipo'+(t[0]===tipoAtual?' on':'');
+  b.dataset.t=t[0];
+  b.innerHTML='<b>'+esc(t[1])+'</b><small>'+esc(t[2])+'</small>';
+  b.addEventListener('click',function(){
+    tipoAtual=t[0];
+    Array.prototype.forEach.call(elTipos.children,function(c){c.classList.toggle('on',c===b);});
+    montaCampos(); atualiza();
+  });
+  elTipos.appendChild(b);
+});
+
+/* ---- campos do tipo ---- */
+function montaCampos(){
+  var t=TIPOS.filter(function(x){return x[0]===tipoAtual;})[0];
+  var html='<div class="grupo"><h2>Paciente</h2><div class="dupla">';
+  FIXOS.forEach(function(f,i){
+    html+='<div class="campo"><label for="f_'+f[0]+'">'+esc(f[1])+'</label>'+
+      '<input id="f_'+f[0]+'" data-fixo="'+f[0]+'" type="'+f[3]+'" placeholder="'+esc(f[2])+'">'+
+      '</div>';
+  });
+  html+='</div></div>';
+  t[3].forEach(function(s){
+    html+='<div class="campo"><label for="c_'+s[0]+'">'+esc(s[1])+
+      (s[3]?' <em title="obrigatório">*</em>':'')+'</label>'+
+      '<textarea id="c_'+s[0]+'" data-sec="'+s[0]+'" placeholder="'+esc(s[2])+'"></textarea></div>';
+  });
+  elCampos.innerHTML=html;
+  Array.prototype.forEach.call(elCampos.querySelectorAll('input,textarea'),function(e){
+    e.addEventListener('input',atualiza);
+  });
+  // restaura: campos do paciente (globais) + texto deste tipo
+  Object.keys(guardado).forEach(function(k){
+    var e=document.getElementById(k);
+    if(e) e.value=guardado[k];
+  });
+  var t2=porTipo[tipoAtual]||{};
+  Object.keys(t2).forEach(function(k){
+    var e=document.getElementById(k);
+    if(e) e.value=t2[k];
+  });
+  aplicaMedicoPadrao();
+}
+
+var guardado={};          // campos fixos (valem para todos os tipos)
+var porTipo={};            // texto de cada tipo, preservado ao trocar
+function aplicaMedicoPadrao(){
+  var m=document.getElementById('f_medico');
+  if(m&&!m.value) m.value='Dr. Iago Vildete Almeida Chaves · CRM-MG 87901';
+  var d=document.getElementById('f_data');
+  if(d&&!d.value){
+    var n=new Date();
+    n.setMinutes(n.getMinutes()-n.getTimezoneOffset());
+    d.value=n.toISOString().slice(0,16);
+  }
+}
+
+/* ---- prévia ---- */
+function dataBR(v){
+  if(!v) return '';
+  var p=v.split('T');
+  var d=p[0].split('-');
+  if(d.length!==3) return v;
+  return d[2]+'/'+d[1]+'/'+d[0]+(p[1]?' às '+p[1]:'');
+}
+function atualiza(){
+  // guarda: fixos em `guardado`, texto em `porTipo[tipoAtual]`
+  guardado={};
+  porTipo[tipoAtual]=porTipo[tipoAtual]||{};
+  Array.prototype.forEach.call(elCampos.querySelectorAll('input,textarea'),function(e){
+    if(!e.id) return;
+    if(e.hasAttribute('data-fixo')) guardado[e.id]=e.value;
+    else porTipo[tipoAtual][e.id]=e.value;
+  });
+  var t=TIPOS.filter(function(x){return x[0]===tipoAtual;})[0];
+  var id=[];
+  FIXOS.forEach(function(f){
+    var v=val('f_'+f[0]);
+    if(f[0]==='data') v=dataBR(v);
+    if(v) id.push('<div><b>'+esc(f[1])+'</b><span>'+esc(v)+'</span></div>');
+  });
+  var corpo='';
+  var faltando=0;
+  t[3].forEach(function(s){
+    var v=val('c_'+s[0]);
+    if(!v&&s[3]) faltando++;
+    corpo+='<section><h3>'+esc(s[1])+'</h3>'+
+      (v?'<p>'+esc(v)+'</p>':'<p class="vazio">—</p>')+'</section>';
+  });
+  papel.innerHTML=
+    '<header><p class="tit">'+esc(t[1])+'</p>'+
+    '<p class="sub2">Acervo clínico pediátrico · documento gerado pelo médico</p></header>'+
+    '<div class="id">'+(id.join('')||'<div><b>Paciente</b><span class="vazio">—</span></div>')+'</div>'+
+    corpo+
+    '<div class="assin">'+(val('f_medico')||'_________________________')+'</div>';
+  var total=t[3].length;
+  cont.textContent=(total-faltando)+' de '+total+' campos · '+
+    papel.innerText.trim().split(/\s+/).length+' palavras';
+}
+
+/* ---- ações ---- */
+document.getElementById('imprimir').addEventListener('click',function(){window.print();});
+document.getElementById('copiar').addEventListener('click',function(){
+  var txt=papel.innerText.replace(/\n{3,}/g,'\n\n').trim();
+  navigator.clipboard.writeText(txt).then(function(){
+    msg.textContent='Texto copiado.';
+    setTimeout(function(){msg.textContent='';},2500);
+  }).catch(function(){ msg.textContent='Não foi possível copiar — selecione manualmente.'; });
+});
+document.getElementById('limpar').addEventListener('click',function(){
+  guardado={}; porTipo={};
+  Array.prototype.forEach.call(elCampos.querySelectorAll('input,textarea'),function(e){e.value='';});
+  aplicaMedicoPadrao(); atualiza();
+  msg.textContent='Campos limpos.';
+  setTimeout(function(){msg.textContent='';},2000);
+});
+
+montaCampos(); atualiza();
+window.__TESTE={tipos:TIPOS.length,campos:tipoAtual,ok:TIPOS.length===6};
+})();
+</script>
+</body></html>
